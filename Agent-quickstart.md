@@ -44,7 +44,11 @@ php artisan migrate
 php artisan storage:link
 ```
 
-Register in the panel provider:
+Register in the panel provider. Find it rather than assuming the name:
+
+```bash
+grep -rl 'extends PanelProvider' app/Providers
+```
 
 ```php
 use Safi\Atelier\AtelierPlugin;
@@ -55,7 +59,7 @@ use Safi\Atelier\Blocks\DefaultBlocks;
 ])
 ```
 
-Add to `resources/css/app.css`, then `npm run build`:
+Add to `resources/css/app.css`, then rebuild. `npm run build` is enough; Vite does not need to be running for any of the steps above.
 
 ```css
 @source '../../vendor/safi/filament-atelier/resources/views/**/*.blade.php';
@@ -85,7 +89,20 @@ grep -c 'text-pretty' public/build/assets/app-*.css
 
 **4. Signed preview URLs and hostnames.** The preview uses relative signatures, so browsing `127.0.0.1` while `APP_URL` says `localhost` is fine. If you see a 403 on `/atelier/preview/...`, it's not this; check the signature is intact.
 
-**5. Panel access in non-local environments.** Filament denies panel access outside `local` unless your `User` implements `FilamentUser`. In a testing environment you'll get a 403 that looks like a routing problem.
+**5. Panel access in non-local environments.** Filament denies panel access outside `local` unless your `User` implements `FilamentUser`. In a testing environment you get a 403 that looks like a routing problem. If that's what you're seeing:
+
+```php
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
+
+class User extends Authenticatable implements FilamentUser
+{
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return true;   // gate this properly on a real project
+    }
+}
+```
 
 ## Verify it, in this order
 
