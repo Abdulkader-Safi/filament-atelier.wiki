@@ -28,14 +28,30 @@ Check these before installing. If any is missing, say so rather than working aro
 
 - PHP 8.3+
 - Laravel 12 or 13
-- Filament 5 installed with a panel
-- Tailwind 4 with Vite
+- Filament 5 installed with a panel. If there's no panel, `composer require filament/filament:"^5.0"` then `php artisan filament:install --panels` creates one
+- Tailwind 4 with Vite. Without it, blocks render unstyled and step 4 below has nothing to do
 - A database that's migrated and reachable
 
 ## Install
 
+**Read this first: the package is not on Packagist yet.** `composer require safi/filament-atelier` on its own will fail with "could not be found". Add the repository to the app's `composer.json` before requiring anything:
+
+```json
+"repositories": [
+    { "type": "vcs", "url": "https://github.com/Abdulkader-Safi/filament-atelier" }
+]
+```
+
+Or do it from the command line:
+
 ```bash
-composer require safi/filament-atelier
+composer config repositories.atelier vcs https://github.com/Abdulkader-Safi/filament-atelier
+```
+
+Then:
+
+```bash
+composer require safi/filament-atelier:^0.1
 php artisan vendor:publish --tag=filament-atelier-config
 php artisan vendor:publish --tag=filament-atelier-migrations
 php artisan migrate
@@ -66,6 +82,8 @@ Seed something to look at:
 ```bash
 php artisan tinker --execute='(new Safi\Atelier\Database\Seeders\AtelierDemoSeeder)->run();'
 ```
+
+If the app has no `User` that can reach the panel, Filament denies access outside a `local` environment unless the model implements `FilamentUser`. See trap 5.
 
 ## The traps, in the order they'll catch you
 
