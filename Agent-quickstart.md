@@ -34,24 +34,10 @@ Check these before installing. If any is missing, say so rather than working aro
 
 ## Install
 
-**Read this first: the package is not on Packagist yet.** `composer require safi/filament-atelier` on its own will fail with "could not be found". Add the repository to the app's `composer.json` before requiring anything:
-
-```json
-"repositories": [
-    { "type": "vcs", "url": "https://github.com/Abdulkader-Safi/filament-atelier" }
-]
-```
-
-Or do it from the command line:
+Published on Packagist, so this is all it takes:
 
 ```bash
-composer config repositories.atelier vcs https://github.com/Abdulkader-Safi/filament-atelier
-```
-
-Then:
-
-```bash
-composer require safi/filament-atelier:^0.1
+composer require safi/filament-atelier
 php artisan vendor:publish --tag=filament-atelier-config
 php artisan vendor:publish --tag=filament-atelier-migrations
 php artisan migrate

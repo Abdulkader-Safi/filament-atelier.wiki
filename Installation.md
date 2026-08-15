@@ -10,15 +10,7 @@ Two of these steps fail **silently**. They're marked.
 composer require safi/filament-atelier
 ```
 
-Until it's on Packagist, add the repository first:
-
-```json
-"repositories": [
-    { "type": "vcs", "url": "https://github.com/Abdulkader-Safi/filament-atelier" }
-]
-```
-
-then `composer require safi/filament-atelier:^0.1` (or `dev-main` to track the branch).
+On Packagist as [safi/filament-atelier](https://packagist.org/packages/safi/filament-atelier). Use `dev-main` instead of a tag if you want to track the branch.
 
 ## 2. Publish and migrate
 
