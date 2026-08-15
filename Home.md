@@ -8,10 +8,10 @@ A developer defines the sections in code. The client builds pages from them in a
 
 ## Pages
 
-- **[Installation](Installation)** — putting Atelier on a Laravel project, step by step
-- **[Usage](Usage)** — the editor, the page settings screen, and writing your own blocks
-- **[Agent quickstart](Agent-quickstart)** — a copy-pasteable brief for an AI coding agent to install and verify it
-- **[How it works](How-it-works)** — the data model, and why it is shaped this way
+- **[Installation](Installation)**: putting Atelier on a Laravel project, step by step
+- **[Usage](Usage)**: the editor, the page settings screen, and writing your own blocks
+- **[Agent quickstart](Agent-quickstart)**: a copy-pasteable brief for an AI coding agent to install and verify it
+- **[How it works](How-it-works)**: the data model, and why it is shaped this way
 
 ## The idea in one paragraph
 
