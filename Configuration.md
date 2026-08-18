@@ -135,6 +135,13 @@ AtelierPlugin::make()
 - **[Layouts](Layouts)**, the shells wrapped around them
 - **[SEO](SEO#adding-urls-atelier-does-not-own)**, extra sitemap URLs from your own models
 
+## Not in config at all
+
+**Settings → Site details** in the panel holds the organisation behind the site: its name,
+logo, social profiles, address, opening hours and contact points. That is client-owned data
+which changes without a deploy, so it lives in the database rather than in a file. It feeds
+the structured data on every page. See **[Structured data](Structured-data#site-details)**.
+
 ## Publishing views
 
 ```bash

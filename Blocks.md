@@ -219,7 +219,7 @@ A hidden section contributes nothing, because it is not on the page.
 page settings screen under **Structured data**, per locale, and typed entries win over
 derived ones. That is the normal path for a site whose blocks you wrote yourself: a custom
 FAQ section has no schema unless somebody remembered to add it, and nobody should edit a PHP
-class to get an FAQ into the head. See **[SEO](SEO#faq-and-breadcrumbs)**.
+class to get an FAQ into the head. See **[Structured data](Structured-data)**.
 
 ## Nesting
 

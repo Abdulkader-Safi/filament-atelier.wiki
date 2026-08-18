@@ -21,6 +21,7 @@ which is why it is 0.x.
 | **[Bilingual and RTL](Bilingual-and-RTL)** | Two languages in one tree, and mirroring properly |
 | **[Publishing](Publishing)** | Drafts, publishing, preview links and revisions |
 | **[SEO](SEO)** | Meta, the sitemap, redirects, and URLs Atelier does not own |
+| **[Structured data](Structured-data)** | The JSON-LD graph, page types, FAQ, and your own routes |
 | **[Configuration](Configuration)** | Every key in `config/atelier.php` |
 | **[Troubleshooting](Troubleshooting)** | Everything that fails quietly, and why |
 | **[How it works](How-it-works)** | The data model, and the reasoning behind it |

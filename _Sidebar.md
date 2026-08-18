@@ -17,6 +17,9 @@
 - [Publishing](Publishing)
 - [SEO](SEO)
   - [Sitemap sources](SEO#adding-urls-atelier-does-not-own)
+- [Structured data](Structured-data)
+  - [Page type](Structured-data#page-type)
+  - [FAQ](Structured-data#faq)
 - [Configuration](Configuration)
 - [Troubleshooting](Troubleshooting)
 

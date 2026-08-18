@@ -186,79 +186,11 @@ Nowhere, today. Sources are code, and their URLs appear only in the XML. Open
 
 ## Structured data
 
-Every page emits one `<script type="application/ld+json">` holding a graph of linked nodes:
+Every page emits a JSON-LD graph: the organisation, the site, the page, breadcrumbs, and
+whatever the page is about. There is a page type select, an FAQ editor that does not depend
+on blocks, and a way for your own routes to share the same graph.
 
-- `Organization`, or the LocalBusiness subtype set on **Settings → Site details**, with its
-  logo, social profiles, address, geo, telephone and areas served
-- `WebSite`, pointing at it
-- `WebPage` for this page, with its language and dates
-- `BreadcrumbList` when the slug is nested
-- Whatever page type the page picked, and whatever its blocks or its settings contribute
-
-Nodes reference each other by `@id` rather than repeating the organisation, and nothing is
-stored: the graph is built at render from the page you already filled in. Previews emit
-nothing, since they are `noindex` anyway.
-
-### Page type
-
-A select on the page settings screen, under **Structured data**. Standard page, about,
-contact, listing, article, service, product, event or person. Choosing one reveals the few
-fields that type needs, and none of them repeat a field the page already has: the name comes
-from the meta title, the description from the meta description, the image from the share
-image.
-
-The distinction that matters: **page-shaped** types (about, contact, listing) refine the
-`WebPage` node itself, because an About page *is* a web page. **Thing-shaped** types (article,
-service, product, event, person) become their own node linked through `mainEntity`, because
-a page about a product is not a product. Marking a page as `@type: Product` is the most
-common structured data mistake and validators do not catch it.
-
-The type is page-level, not per locale. A page that is a Service in English is a Service in
-Arabic.
-
-### FAQ and breadcrumbs
-
-Two ways in, and a real site uses both.
-
-**A block can describe itself.** The shipped `FaqBlock` turns its questions into `FAQPage`
-automatically, because the data is already the right shape. Any block can, by implementing
-`structuredData()`. See **[Blocks](Blocks#contributing-structured-data)**.
-
-**Or you type it**, under **Structured data**, in a tab per schema type, per locale. This is
-not a fallback: on a site whose blocks you wrote yourself, a custom FAQ section has no schema
-unless somebody remembered to add it, and nobody should edit a PHP class to get an FAQ into
-the head.
-
-Typed entries win over derived ones, so typing a question a block already provides replaces
-it rather than listing it twice.
-
-⚠️ **Google expects FAQ data to correspond to something a visitor can see.** Typed questions
-are for content that is on the page in another form, prose most often, not for questions
-that appear nowhere on it.
-
-Breadcrumbs take a mode instead of a toggle:
-
-| Mode | What it does |
-|---|---|
-| From the slug path | The default. `services/web-design` gives Home › Services › Web design. |
-| Typed here | For a page whose slug is not its hierarchy. A step with no URL means this page. |
-| None | For a page that should claim no position at all. |
-
-### Where it stops earning rich results
-
-Worth knowing before promising a client an accordion in the search listing, because most
-advice online is out of date:
-
-- **FAQ rich results were restricted in August 2023** to well-known government and health
-  sites. The markup is still worth emitting, for Bing and for answer engines that read it,
-  but it will not put an accordion under a normal client's listing.
-- **HowTo rich results were dropped in September 2023.**
-- **The sitelinks search box was deprecated in November 2024**, so `WebSite` `SearchAction`
-  is not emitted.
-- **Still earning them:** Breadcrumb, Product with Offer, Event, Video, JobPosting, Course,
-  Recipe, Q&A, and Article in a limited way.
-
-Verify against Google's current documentation before building a client's expectations on it.
+It has its own page: **[Structured data](Structured-data)**.
 
 ## robots.txt
 
