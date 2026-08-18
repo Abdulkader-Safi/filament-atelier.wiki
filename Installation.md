@@ -98,6 +98,38 @@ Then log into `/admin`, open **Pages**, and click a page. You should land on its
 
 If the builder loads but the preview iframe is blank or unstyled, check step 4, and check whether a stale `public/hot` file is pointing Vite at a dev server that isn't running.
 
+## Upgrading an existing install
+
+New tables ship as **new migration files**, never as an edit to one that already ran on
+your database. So after every update:
+
+```bash
+composer update safi/filament-atelier
+php artisan vendor:publish --tag=filament-atelier-migrations
+php artisan migrate
+```
+
+`vendor:publish` skips files you already have, so this only ever copies what's new. It will
+not overwrite a migration you have edited, and it will not re-run one that has already
+migrated.
+
+⚠️ **Skipping it fails late, not loudly.** The package installs fine, the panel loads fine,
+and the missing table only surfaces as `no such table: atelier_...` the first time someone
+uses the feature that needs it. Publishing migrations after an update costs two seconds and
+is a no-op when there is nothing new.
+
+Add `--tag=filament-atelier-config` to the same command if you want new config keys written
+into your published `config/atelier.php`. That one **will not** touch your existing file,
+so new keys fall back to their packaged defaults either way and re-publishing is optional.
+
+`CHANGELOG.md` in the repository says which releases need a migration.
+
+### Releases that need it
+
+| Release | What it adds |
+|---|---|
+| Unreleased | `atelier_page_revisions`, the snapshot written on every publish. |
+
 ## Configuration reference
 
 `config/atelier.php`:
@@ -111,13 +143,20 @@ If the builder loads but the preview iframe is blank or unstyled, check step 4, 
 | `preview.link_expiry_minutes` | How long a shareable preview link stays valid. |
 | `media.disk` | Disk for uploads. Must be public. |
 | `media.directory` | Folder within that disk. |
-| `revisions.keep` | Snapshots kept per page. |
+| `revisions.keep` | Snapshots kept per page. Pruned on publish. |
+| `tokens` | Design token overrides. Anything you leave out falls back to the shipped palette, type, spacing and widths in `Safi\Atelier\Tokens`. |
 
-## Known limits in v0.1.0
+## Known limits
+
+Accurate as of 18 Aug 2026. `CHANGELOG.md` is the running record.
 
 - **Reordering is arrow buttons, not drag.**
-- **Block types are code only.** Creating them from the panel is not built.
+- **New sections are added at the end.** Moving one into the middle means clicking up.
+- **Block types are code only.** Creating them from the panel is not built, and is v2.
 - **Arabic shares the section order with English.** One tree, translated text. Deliberate.
-- **No revisions UI.** Publishing overwrites the published copy.
+- **No revisions UI.** Snapshots are written on every publish and `Page::restoreRevision()`
+  restores one into the draft, but there is no screen for browsing or comparing them yet.
 - **No sitemap and no JSON-LD.** Meta, canonical, hreflang and Open Graph are in.
-- **No contact form handling.** Wire a route yourself.
+- **No contact form handling.** The block posts to a route you wire per site, by design.
+- **Meta tags live in Atelier's own layout.** Point `atelier.layout` at your own Blade view
+  and you lose the head: title, description, canonical, hreflang and Open Graph.

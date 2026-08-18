@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Installation](Installation)
+  - [Upgrading](Installation#upgrading-an-existing-install)
 - [Usage](Usage)
 - [Agent quickstart](Agent-quickstart)
 - [How it works](How-it-works)
