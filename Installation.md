@@ -128,7 +128,7 @@ so new keys fall back to their packaged defaults either way and re-publishing is
 
 | Release | What it adds |
 |---|---|
-| Unreleased | `atelier_page_revisions`, the snapshot written on every publish. |
+| v0.1.2 | `atelier_page_revisions`, the snapshot written on every publish. |
 
 ## Configuration reference
 
