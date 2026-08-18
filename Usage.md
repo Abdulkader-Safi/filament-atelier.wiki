@@ -44,6 +44,12 @@ Editing writes the draft, always. The live page reads a separate column and cann
 
 Hiding a section keeps it in the editor and removes it from the public page. It's the reversible alternative to deleting.
 
+## Layouts
+
+A page can be wrapped in whichever shell suits it: a navbar and footer for marketing, a
+sidebar for documentation. Register them in the panel provider and the client picks one from
+a **Layout** dropdown in page settings. See **[Layouts](Layouts)**.
+
 ## Writing your own block
 
 One PHP class and one Blade view. Nothing inside the plugin changes.
