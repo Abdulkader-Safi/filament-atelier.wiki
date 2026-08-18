@@ -33,6 +33,37 @@ The **first locale is the default** and lives at `/{slug}`. Every other locale l
 `/{locale}/{slug}`. The label is what the editor's language switcher shows, and `dir` drives
 `dir="rtl"` on the html element plus the Arabic font swap.
 
+### Making Arabic the default
+
+Reorder the array. That is the whole change:
+
+```php
+'locales' => [
+    'ar' => ['label' => 'العربية', 'dir' => 'rtl'],
+    'en' => ['label' => 'English', 'dir' => 'ltr'],
+],
+```
+
+Now Arabic lives at `/{slug}` and English at `/en/{slug}`:
+
+| Locale | URL |
+|---|---|
+| `ar` (first) | `/man-nahnu` |
+| `en` | `/en/about` |
+
+Everything that reads "the default locale" follows the order, so this one edit also means
+the editor opens on Arabic, a missing translation falls back to Arabic, page settings show
+the Arabic slug without a prefix, and the canonical URL of the Arabic page is the
+unprefixed one. There is nothing else to change and no data to migrate: block trees are
+keyed by locale code, and the codes did not move.
+
+⚠️ **On a site that already has pages, this changes every URL and writes no redirects.**
+A page that was at `/about` is now at `/en/about`, and `/about` 404s unless an Arabic page
+claims that slug. The slugs themselves never changed, so the redirect that normally covers
+a rename never fires. Reorder before launch, or be ready to add redirects by hand.
+
+The same applies to any locale. Put `fr` first and French becomes the default.
+
 ⚠️ **Decide this before you create pages.** Changing the set later means migrating the
 per-locale maps inside every block tree on every page. If the site is English only, delete
 the Arabic line now; a single locale works fine and the language switcher hides itself.
