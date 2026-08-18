@@ -186,6 +186,41 @@ someone else's. Leaving a control unset changes nothing, so the block keeps its 
 Animation is deliberately not on this list. It belongs in your block's own view, where you
 can do whatever you like without a preset system in the way.
 
+## Contributing structured data
+
+A block can describe itself in JSON-LD, built from data the client already typed into it:
+
+```php
+use Safi\Atelier\Schema\StructuredData;
+
+public static function structuredData(array $attributes, string $locale, string $url): array
+{
+    return [[
+        '@type' => 'FAQPage',
+        '@id' => StructuredData::id($url, 'faq'),
+        'inLanguage' => $locale,
+        'mainEntity' => collect($attributes['items'] ?? [])->map(fn (array $item) => [
+            '@type' => 'Question',
+            'name' => $item['question'],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['answer']],
+        ])->all(),
+    ]];
+}
+```
+
+Return a list of nodes. The attributes arrive collapsed to `$locale` with tokens resolved,
+exactly as your view receives them, so the schema cannot describe something different from
+what rendered. Nodes sharing an `@id` merge, which is how two FAQ blocks on one page produce
+one `FAQPage` rather than two.
+
+A hidden section contributes nothing, because it is not on the page.
+
+**You do not have to implement this.** Anything a block does not describe can be typed on the
+page settings screen under **Structured data**, per locale, and typed entries win over
+derived ones. That is the normal path for a site whose blocks you wrote yourself: a custom
+FAQ section has no schema unless somebody remembered to add it, and nobody should edit a PHP
+class to get an FAQ into the head. See **[SEO](SEO#faq-and-breadcrumbs)**.
+
 ## Nesting
 
 A block can render children:

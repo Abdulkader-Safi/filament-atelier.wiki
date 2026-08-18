@@ -60,6 +60,7 @@ them, so do not skim it.
 - English and Arabic on every page, with `dir="rtl"` and hreflang
 - Draft and published as separate columns, revision snapshots, signed preview links
 - Per-locale SEO fields, a sitemap, `robots.txt`, per-page noindex, and 301s on slug changes
+- JSON-LD on every page, generated from blocks or typed per page
 
 ## What it is not
 
@@ -70,6 +71,6 @@ them, so do not skim it.
 
 ## Not built yet
 
-Header, footer, contact form and raw HTML blocks. JSON-LD. Drag to reorder, and inserting a
+Header, footer, contact form and raw HTML blocks. Drag to reorder, and inserting a
 section anywhere but the end. A revisions UI. Per-block asset loading and a measured
 performance budget. Scheduled publishing.

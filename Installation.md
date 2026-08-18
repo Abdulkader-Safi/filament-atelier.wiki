@@ -205,5 +205,4 @@ Accurate as of 18 Aug 2026. `CHANGELOG.md` is the running record.
 - **Arabic shares the section order with English.** One tree, translated text. Deliberate.
 - **No revisions UI.** Snapshots are written on every publish and `Page::restoreRevision()`
   restores one into the draft, but there is no screen for browsing or comparing them yet.
-- **No sitemap and no JSON-LD.** Meta, canonical, hreflang and Open Graph are in.
 - **No contact form handling.** The block posts to a route you wire per site, by design.

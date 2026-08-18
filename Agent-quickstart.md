@@ -202,8 +202,8 @@ is the running record.
 
 - **Block types are code only.** Creating them from the panel is not built, and is v2.
 - **Reordering is arrow buttons, not drag,** and new sections are added at the end.
-- **No JSON-LD.** Meta, canonical, hreflang, Open Graph, a sitemap, `robots.txt`, per-page
-  noindex and slug redirects are all in; structured data is not.
+- **No `Review` schema.** The testimonials block could produce it and deliberately does not:
+  Google ignores reviews a business publishes about itself.
 - **No revisions UI.** Snapshots are written on every publish and `restoreRevision()` works
   from code, but there is no screen for browsing them.
 - **No header, footer, contact form or raw HTML block** in the shipped set.
