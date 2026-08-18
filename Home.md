@@ -4,7 +4,7 @@ A visual page builder for Laravel, built as a Filament plugin.
 
 A developer defines the sections in code. The client builds pages from them in a full-screen editor and watches the real page update as they type. The public site stays server-rendered Blade, bilingual, and fast.
 
-**Current version: v0.1.0.** MVP, working and installable. The block contract may still change, which is why it's 0.x.
+**Current version: v0.1.X.** MVP, working and installable. The block contract may still change, which is why it's 0.x.
 
 ## Pages
 
