@@ -2,7 +2,7 @@
 
 Atelier needs PHP 8.3+, Laravel 12 or 13, Filament 5, and Tailwind 4 on the front end.
 
-Two of these steps fail **silently**. They're marked.
+Three of these steps fail **silently**. They're marked.
 
 ## 1. Install the package
 
@@ -56,6 +56,44 @@ npm run build
 ```
 
 If you write your own blocks, their views live in your app and Tailwind already scans those.
+
+## Using your own layout
+
+`atelier.layout` points at the Blade view wrapping the rendered blocks. Pointing it at your
+own is the normal way to give a client site its own navigation and footer.
+
+Your layout receives `$blocks` (the rendered HTML), `$locale`, `$page`, `$title` and
+`$preview`. Include the two partials:
+
+```blade
+<!DOCTYPE html>
+<html lang="{{ $locale }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {{-- Title, description, canonical, hreflang, Open Graph, Twitter, and
+         noindex on previews. Emits its own <title>, so don't write one. --}}
+    @include('atelier::partials.meta')
+
+    @vite(['resources/css/app.css'])
+
+    {{-- Design tokens. After your stylesheet, so they win. --}}
+    @include('atelier::partials.tokens')
+</head>
+<body>
+    <header>Your navigation</header>
+    <main>{!! $blocks !!}</main>
+    <footer>Your footer</footer>
+</body>
+</html>
+```
+
+⚠️ **Both failures are silent, and this is the third one on this page.** Without
+`partials.meta` the page renders perfectly and carries no title, description, canonical,
+hreflang or Open Graph tags, and previews stop being `noindex`. Without `partials.tokens`
+every `var(--atelier-*)` resolves to nothing, so the background and spacing controls do
+nothing and Arabic loses its font stack.
 
 ## 5. Decide what owns `/`
 
@@ -137,7 +175,7 @@ so new keys fall back to their packaged defaults either way and re-publishing is
 | Key | What it does |
 |---|---|
 | `locales` | Which languages exist. First one is the default and has no URL prefix. |
-| `layout` | The Blade layout wrapping rendered blocks. Both the preview and the public page use it. |
+| `layout` | The Blade layout wrapping rendered blocks. Both the preview and the public page use it. Point it at your own view and include the two partials, see above. |
 | `preview.debounce` | Milliseconds after typing stops before the preview refreshes. |
 | `preview.widths` | Pixel widths for the desktop, tablet and mobile switcher. |
 | `preview.link_expiry_minutes` | How long a shareable preview link stays valid. |
@@ -158,5 +196,3 @@ Accurate as of 18 Aug 2026. `CHANGELOG.md` is the running record.
   restores one into the draft, but there is no screen for browsing or comparing them yet.
 - **No sitemap and no JSON-LD.** Meta, canonical, hreflang and Open Graph are in.
 - **No contact form handling.** The block posts to a route you wire per site, by design.
-- **Meta tags live in Atelier's own layout.** Point `atelier.layout` at your own Blade view
-  and you lose the head: title, description, canonical, hreflang and Open Graph.
