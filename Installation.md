@@ -168,7 +168,17 @@ so new keys fall back to their packaged defaults either way and re-publishing is
 |---|---|
 | v0.1.2 | `atelier_page_revisions`, the snapshot written on every publish. |
 
+## What next
+
+- **[Usage](Usage)**, the editor and the day-to-day flow
+- **[Blocks](Blocks)**, writing your own section types
+- **[Layouts](Layouts)**, several shells with a per-page choice
+- **[SEO](SEO)**, the sitemap and everything around it
+- **[Troubleshooting](Troubleshooting)**, if something looks quietly wrong
+
 ## Configuration reference
+
+The short version. Every key, with the reasoning, is on **[Configuration](Configuration)**.
 
 `config/atelier.php`:
 
@@ -182,6 +192,7 @@ so new keys fall back to their packaged defaults either way and re-publishing is
 | `media.disk` | Disk for uploads. Must be public. |
 | `media.directory` | Folder within that disk. |
 | `revisions.keep` | Snapshots kept per page. Pruned on publish. |
+| `robots.disallow_panel` | Panel path to disallow in `robots.txt`. `null` leaves it crawlable. |
 | `tokens` | Design token overrides. Anything you leave out falls back to the shipped palette, type, spacing and widths in `Safi\Atelier\Tokens`. |
 
 ## Known limits

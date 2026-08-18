@@ -165,6 +165,9 @@ An empty folder with a field that said "upload complete" means the upload never 
 
 ## Writing a block, to prove extensibility
 
+The full contract, the shared controls and the five common mistakes are on
+**[Blocks](Blocks)**. The minimum to prove the loop works:
+
 The strongest check is that you can add a block without touching the package. One class in `app/Blocks`, one view in `resources/views/blocks`, register the class. See **[Usage](Usage)** for a complete example.
 
 Two things to get right: every field needs `->live(debounce: 400)` or the preview won't update as you type, and images use `Media::upload()` in the schema and `Media::url()` in the view.
@@ -192,13 +195,25 @@ git status vendor/ 2>/dev/null; grep -r 'YourBlock' vendor/safi/ | wc -l   # exp
 | `/atelier/preview/{page}/{locale}` | Signed preview, always noindex |
 | `/{slug}` and `/{locale}/{slug}` | Public pages |
 
-## Known limits in v0.1.0
+## Known limits
 
-Don't report these as bugs.
+Accurate for v0.2.0. The [changelog](https://github.com/Abdulkader-Safi/filament-atelier/blob/main/CHANGELOG.md)
+is the running record.
 
-- Reordering is arrow buttons, not drag
-- Block types are code only, by design
-- Arabic shares the section order with English, by design
-- No revisions UI; publishing overwrites
-- No sitemap, no JSON-LD
-- The contact form is presentational
+- **Block types are code only.** Creating them from the panel is not built, and is v2.
+- **Reordering is arrow buttons, not drag,** and new sections are added at the end.
+- **No JSON-LD.** Meta, canonical, hreflang, Open Graph, a sitemap, `robots.txt`, per-page
+  noindex and slug redirects are all in; structured data is not.
+- **No revisions UI.** Snapshots are written on every publish and `restoreRevision()` works
+  from code, but there is no screen for browsing them.
+- **No header, footer, contact form or raw HTML block** in the shipped set.
+- **Arabic shares the section order with English.** One tree, translated text, by design.
+- **Two people editing one page overwrite each other.** The builder autosaves with no
+  conflict detection.
+- **Not multi-tenant.** One install, one site.
+
+## If something looks wrong
+
+Almost every failure mode here is silent. **[Troubleshooting](Troubleshooting)** lists them
+in the order they catch people, starting with unstyled blocks (the Tailwind `@source` line)
+and broken images (`storage:link`).

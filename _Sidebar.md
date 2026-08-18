@@ -4,12 +4,28 @@
 - [Installation](Installation)
   - [Upgrading](Installation#upgrading-an-existing-install)
 - [Usage](Usage)
+
+**Building**
+
+- [Blocks](Blocks)
 - [Layouts](Layouts)
+- [Design tokens](Design-tokens)
+- [Bilingual and RTL](Bilingual-and-RTL)
+
+**Running a site**
+
+- [Publishing](Publishing)
 - [SEO](SEO)
   - [Sitemap sources](SEO#adding-urls-atelier-does-not-own)
-- [Agent quickstart](Agent-quickstart)
+- [Configuration](Configuration)
+- [Troubleshooting](Troubleshooting)
+
+**Reference**
+
 - [How it works](How-it-works)
+- [Agent quickstart](Agent-quickstart)
 
 ---
 
-[Repository](https://github.com/Abdulkader-Safi/filament-atelier)
+[Repository](https://github.com/Abdulkader-Safi/filament-atelier) ·
+[Changelog](https://github.com/Abdulkader-Safi/filament-atelier/blob/main/CHANGELOG.md)

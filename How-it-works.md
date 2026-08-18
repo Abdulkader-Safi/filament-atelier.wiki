@@ -61,6 +61,36 @@ public static function defaults(): array;      // starting values
 
 Blocks register at boot into a `BlockRegistry`. Adding one never means editing a file inside the plugin.
 
+## Three more tables
+
+`atelier_page_revisions` holds a snapshot of the tree per publish, with who published it,
+pruned to a configurable count. `atelier_page_redirects` maps an old slug to a **page**,
+not to another slug, which is what makes redirect chains impossible: a page renamed twice
+leaves two rows both resolving to wherever it lives now.
+
+None of these were in the first migration. New tables always ship as new migration files,
+never as edits to one that already ran on somebody's database, so upgrading is
+`vendor:publish` plus `migrate` and never a conflict.
+
+## The shell is a separate choice from the content
+
+The blocks are the page. The shell around them is a per-page choice from a registry of
+layouts, resolved by one method that both the public controller and the preview call, so the
+preview cannot drift onto a different shell. A layout key nobody registered falls back to
+the configured default rather than throwing, because a page keeps its key after a developer
+deletes the layout.
+
+## Tokens are references, not literals
+
+Colour, type and spacing are emitted as CSS custom properties into the head of both the
+public page and the preview, from the same layout. A block attribute stores
+`{"token": "color.primary"}` and the renderer resolves it to `var(--atelier-color-primary)`
+before the view runs.
+
+Storing the reference rather than the value is what makes a palette change a config edit
+instead of a data migration, and it is the other half of why the preview cannot lie: both
+sides read the same variables from the same place.
+
 ## The preview is the page
 
 The middle pane is an iframe pointing at a signed, `noindex` preview route. That route renders the draft tree **through the public layout and the public stylesheet**. Same Blade views, same CSS, different data source.

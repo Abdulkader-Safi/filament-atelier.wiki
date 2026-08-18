@@ -13,9 +13,15 @@ Settings and content are deliberately separate screens. Slug and SEO are things 
   - **Slug.** Leave empty to generate one from the title.
   - **Meta title** and **meta description.**
   - **Social share image.** 1200 by 630 is the safe size.
+  - **Hide from search engines**, which adds `noindex` and drops the URL from the sitemap.
+  - **Tell search engines not to follow its links**, independent of the above.
   - **Canonical URL.** Empty means the page's own URL.
 
-Header buttons: **Edit page content**, **View live** (published pages only), **Publish**, **Delete**.
+Above the tabs, page-wide: the **title**, and a **Layout** dropdown when layouts are
+registered. Both are shared across locales, because a layout is structure and the title is
+an internal name. See **[SEO](SEO)** for what each field does to the page.
+
+Header buttons: **Edit page content**, **View live** (published pages only), **Publish**, **Unpublish** (published pages only) and **Delete**.
 
 ## The builder
 
@@ -44,117 +50,28 @@ Editing writes the draft, always. The live page reads a separate column and cann
 
 Hiding a section keeps it in the editor and removes it from the public page. It's the reversible alternative to deleting.
 
+Publishing also snapshots the tree into a revision, and the toolbar's share link opens the draft for someone with no panel login. **[Publishing](Publishing)** covers both, plus unpublishing and restoring.
+
 ## Layouts
 
 A page can be wrapped in whichever shell suits it: a navbar and footer for marketing, a
 sidebar for documentation. Register them in the panel provider and the client picks one from
-a **Layout** dropdown in page settings. See **[Layouts](Layouts)**.
+a **Layout** dropdown in page settings, which hides itself when no layouts are registered.
+See **[Layouts](Layouts)**.
 
 ## Writing your own block
 
-One PHP class and one Blade view. Nothing inside the plugin changes.
+One PHP class and one Blade view, registered in your panel provider. Nothing inside the
+plugin changes.
 
-```php
-namespace App\Blocks;
-
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Safi\Atelier\Blocks\BaseBlock;
-use Safi\Atelier\Media;
-
-class StatsBlock extends BaseBlock
-{
-    public static function type(): string
-    {
-        return 'stats';           // registry key, and the view name
-    }
-
-    public static function icon(): string
-    {
-        return 'heroicon-o-chart-bar';
-    }
-
-    public static function category(): string
-    {
-        return 'Content';          // groups it in the picker
-    }
-
-    /** Fields stored per locale. */
-    public static function translatable(): array
-    {
-        return ['heading'];
-    }
-
-    /** Starting values when the block is added to a page. */
-    public static function defaults(): array
-    {
-        return ['heading' => ['en' => 'By the numbers']];
-    }
-
-    public function schema(): array
-    {
-        return [
-            TextInput::make('heading')->live(debounce: 400),
-            Textarea::make('body')->rows(3)->live(debounce: 400),
-            Media::upload('image', 'Image')->live(),
-        ];
-    }
-}
-```
-
-Then `resources/views/blocks/stats.blade.php` in your app:
-
-```blade
-<section data-atelier-block="{{ $id }}" class="px-6 py-16">
-    <div class="mx-auto max-w-3xl">
-        @if ($heading = $attributes['heading'] ?? null)
-            <h2 class="text-3xl font-semibold">{{ $heading }}</h2>
-        @endif
-    </div>
-</section>
-```
-
-And register it:
-
-```php
-AtelierPlugin::make()->blocks([
-    ...DefaultBlocks::all(),
-    \App\Blocks\StatsBlock::class,
-])
-```
-
-### Four things that will bite you otherwise
-
-1. **`->live(debounce: 400)` is what makes the preview update as you type.** A field without it only refreshes when focus leaves the field. This is the single most common "why isn't the preview updating".
-2. **`translatable()` fields are stored as `{"en": "...", "ar": "..."}`.** Everything else is shared across locales. Repeaters can be translatable too; then the whole list is per locale.
-3. **Use `Media::upload()` in the schema and `Media::url()` in the view.** Never call `Storage::url()` yourself. `FileUpload` state is not reliably a string; it's an array keyed by uuid while editing and `[]` when empty. `Media::url()` is where that's handled.
-4. **Put `data-atelier-block="{{ $id }}"` on the outer element.** That's what makes clicking a section in the preview select it in the sidebar.
-
-### What the view receives
-
-| Variable | What it is |
-|---|---|
-| `$attributes` | The block's fields, already collapsed to the current locale |
-| `$id` | Stable block id |
-| `$locale` | Current locale code |
-| `$editing` | True in the preview, false on the public page |
-| `$children` | Rendered child blocks, for nesting |
-
-Use `$editing` to show something in the editor that shouldn't ship, like an empty-state placeholder.
+**[Blocks](Blocks)** covers the contract, a worked example, the shared controls a block can
+opt into, what the view receives, and the five things that bite people.
 
 ## The blocks that ship
 
-| Block | Notes |
-|---|---|
-| Hero | Optional background image, left or centre |
-| Features | Repeater, 2 to 4 columns, Heroicon per item |
-| Rich text | Filament's rich editor, stored as HTML |
-| Image | Container, wide, or full bleed |
-| Gallery | Repeater of images, 2 to 4 columns |
-| Logo wall | Repeater with optional links |
-| Testimonials | Repeater with quote, name, role, photo |
-| FAQ | Repeater. Renders as `<details>`, so it works with JS off |
-| Call to action | Heading, text, button |
+Hero, features, rich text, image, gallery, logo wall, testimonials, FAQ and call to action.
+`DefaultBlocks::all()` registers all nine; pass a subset to cherry-pick. Details and notes
+per block are on **[Blocks](Blocks#the-blocks-that-ship)**.
 
 ## Working on the package itself
 
