@@ -62,14 +62,14 @@ A page that was at `/about` is now at `/en/about`, and `/about` 404s unless an A
 claims that slug. The slugs themselves never changed, so the redirect that normally covers
 a rename never fires. Reorder before launch, or be ready to add redirects by hand.
 
-The same applies to any locale. Put `fr` first and French becomes the default.
+Nothing here is Arabic-specific. Put `fr` first and French becomes the default; add it
+anywhere else and you get `/fr/{slug}`, a third tab in page settings and a third language in
+the editor.
 
-⚠️ **Decide this before you create pages.** Changing the set later means migrating the
-per-locale maps inside every block tree on every page. If the site is English only, delete
-the Arabic line now; a single locale works fine and the language switcher hides itself.
-
-Nothing here is Arabic-specific. Add `fr` and you get `/fr/{slug}`, a third tab in page
-settings and a third language in the editor.
+⚠️ **Decide the set before you create pages.** Adding or removing a locale later means
+migrating the per-locale maps inside every block tree on every page. If the site is English
+only, delete the Arabic line now; a single locale works fine and the language switcher hides
+itself.
 
 ## What is translated and what is shared
 
@@ -103,11 +103,12 @@ complete and not be. Also on the list.
 
 ## URLs
 
-Each locale has its own slug, edited in its own tab:
+Each locale has its own slug, edited in its own tab. With the shipped config, where English
+is first:
 
 | Locale | URL |
 |---|---|
-| `en` (first) | `/about` |
+| `en` (first, so no prefix) | `/about` |
 | `ar` | `/ar/about-ar` |
 
 Slugs live in their own table with a unique index on `(locale, slug)`, because a JSON map
