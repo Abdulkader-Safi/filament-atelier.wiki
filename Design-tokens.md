@@ -62,8 +62,10 @@ predates this config key gets the full palette without republishing anything.
 Inline rather than a stylesheet, because the whole block is under a kilobyte and a separate
 request would cost more than it saves. It also cannot go stale, which a published file can.
 
-The Arabic swap rides on `[dir="rtl"]` rather than a locale code, so adding a third RTL
-language gets it for free.
+The swap rides on `[dir="rtl"]` rather than a locale code, so every RTL locale gets it for
+free and Hebrew or Persian needs no more configuration than Arabic did. The token is named
+`arabic` after the stack it ships with; point it at whatever face the site's RTL language
+needs. A site with no RTL locale never emits the rule.
 
 ## Using them in a block
 
@@ -124,7 +126,7 @@ the custom properties win:
 ```
 
 Leave it out and nothing errors. Every `var(--atelier-*)` resolves to nothing, so the
-background and spacing controls silently stop doing anything and Arabic loses its font
+background and spacing controls silently stop doing anything and RTL locales lose their font
 stack. See **[Layouts](Layouts)**.
 
 ## What tokens are not

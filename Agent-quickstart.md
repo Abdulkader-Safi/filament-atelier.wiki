@@ -20,7 +20,7 @@ A page builder for Laravel, shipped as a Filament plugin.
 - A block type is one PHP class plus one Blade view. The class returns a Filament schema, which becomes its settings form.
 - Blocks render through Blade at request time. The public site is server-rendered.
 - Editing writes `draft_content`. Publishing copies it to `published_content`. The public route reads published only.
-- Bilingual: translatable fields hold a per-locale map inside the same tree.
+- Multi-language: translatable fields hold a per-locale map inside the same tree. One locale is fine; the count is config.
 
 ## Prerequisites
 
@@ -207,7 +207,7 @@ is the running record.
 - **No revisions UI.** Snapshots are written on every publish and `restoreRevision()` works
   from code, but there is no screen for browsing them.
 - **No header, footer, contact form or raw HTML block** in the shipped set.
-- **Arabic shares the section order with English.** One tree, translated text, by design.
+- **Translations share the section order with the default locale.** One tree, translated text, by design.
 - **Two people editing one page overwrite each other.** The builder autosaves with no
   conflict detection.
 - **Not multi-tenant.** One install, one site.

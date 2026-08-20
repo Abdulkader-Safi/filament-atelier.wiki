@@ -253,7 +253,7 @@ a fact.
 
 This lands inside a `<script>` block, so a client typing `</script>` into a meta title would
 otherwise close it and everything after becomes markup they wrote. Every angle bracket,
-ampersand and quote is hex-escaped, and Arabic stays readable rather than becoming `\uXXXX`
+ampersand and quote is hex-escaped, and non-Latin scripts stay readable rather than becoming `\uXXXX`
 escapes.
 
 You do not have to do anything about this. It is worth knowing it is handled, because it is

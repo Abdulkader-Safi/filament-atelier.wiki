@@ -147,7 +147,7 @@ block declared in `supports()`. Writing `data-atelier-block="{{ $id }}"` by hand
 works, the block just never receives the shared controls.
 
 **3. `translatable()` fields are stored as `{"en": "...", "ar": "..."}`.** Everything else is
-shared across every locale, so editing it while the Arabic tab is open changes English too.
+shared across every locale, so editing it with a translation tab open changes the default locale too.
 Repeaters can be translatable, and then the whole list is per locale.
 
 **4. Use `Media::upload()` in the schema and `Media::url()` in the view.** Never call

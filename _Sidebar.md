@@ -10,7 +10,7 @@
 - [Blocks](Blocks)
 - [Layouts](Layouts)
 - [Design tokens](Design-tokens)
-- [Bilingual and RTL](Bilingual-and-RTL)
+- [Multi-language and RTL](Multi-language-and-RTL)
 
 **Running a site**
 

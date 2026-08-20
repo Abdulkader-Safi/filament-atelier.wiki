@@ -93,7 +93,7 @@ Your layout receives `$blocks` (the rendered HTML), `$locale`, `$page`, `$title`
 `partials.meta` the page renders perfectly and carries no title, description, canonical,
 hreflang or Open Graph tags, and previews stop being `noindex`. Without `partials.tokens`
 every `var(--atelier-*)` resolves to nothing, so the background and spacing controls do
-nothing and Arabic loses its font stack.
+nothing and RTL locales lose their font stack.
 
 ## 5. Decide what owns `/`
 
@@ -114,7 +114,7 @@ A fresh Laravel app has a welcome route on `/`. Remove it from `routes/web.php` 
 
 The **first** locale is the default and lives at `/{slug}`. Every other locale lives at `/{locale}/{slug}`.
 
-**Decide this before you create pages.** Changing it later means migrating the per-locale maps inside every block tree on every page. If the site is English-only, delete the Arabic line now.
+**Decide this before you create pages.** Changing it later means migrating the per-locale maps inside every block tree on every page. The two shipped locales are a starting point, not a requirement: keep one, replace them, or add more. A single-locale site works fine and the language switcher hides itself.
 
 ## 7. Optional: demo content
 
@@ -122,7 +122,7 @@ The **first** locale is the default and lives at `/{slug}`. Every other locale l
 php artisan tinker --execute='(new Safi\Atelier\Database\Seeders\AtelierDemoSeeder)->run();'
 ```
 
-Creates Home, About and a draft Contact in both languages, so you can see the thing working before you write anything. Delete them once you have real pages.
+Creates Home, About and a draft Contact in every configured locale, so you can see the thing working before you write anything. Delete them once you have real pages.
 
 ## Verify it worked
 
@@ -202,7 +202,7 @@ Accurate as of 18 Aug 2026. `CHANGELOG.md` is the running record.
 - **Reordering is arrow buttons, not drag.**
 - **New sections are added at the end.** Moving one into the middle means clicking up.
 - **Block types are code only.** Creating them from the panel is not built, and is v2.
-- **Arabic shares the section order with English.** One tree, translated text. Deliberate.
+- **Translations share the section order with the default locale.** One tree, translated text. Deliberate.
 - **No revisions UI.** Snapshots are written on every publish and `Page::restoreRevision()`
   restores one into the draft, but there is no screen for browsing or comparing them yet.
 - **No contact form handling.** The block posts to a route you wire per site, by design.

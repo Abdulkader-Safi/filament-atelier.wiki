@@ -50,7 +50,7 @@ has registered no layouts, because a question with one answer is not a question.
 every page to pick one.
 
 The choice is page-level, not per locale. A layout is structure, and both locales share one
-structure by design, the same reason Arabic cannot have a different section order from
+structure by design, the same reason a translation cannot have a different section order from
 English.
 
 ## Writing one
@@ -123,7 +123,7 @@ There is a working copy of this in `example/resources/views/layouts/docs.blade.p
    description, canonical, hreflang, Open Graph and the `noindex` on previews.
    `atelier::partials.tokens` goes after your stylesheet and defines every
    `var(--atelier-*)`. Leave either out and nothing errors: the page renders with no head,
-   or the section controls and the Arabic font silently stop working. See
+   or the section controls and the RTL font stack silently stop working. See
    [Using your own layout](Installation#using-your-own-layout).
 2. **Put `data-atelier-canvas` on the element wrapping `{!! $blocks !!}`.** The editor
    swaps the contents of that element on every preview refresh. Without it the preview

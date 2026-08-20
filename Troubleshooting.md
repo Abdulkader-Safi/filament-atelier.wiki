@@ -48,7 +48,7 @@ Symptoms: the browser tab shows the URL, share cards are blank, and previews are
 ## Background and spacing controls do nothing
 
 Same cause, other partial. Without it every `var(--atelier-*)` resolves to nothing, so the
-inline styles those controls emit reference variables that do not exist. Arabic also loses
+inline styles those controls emit reference variables that do not exist. RTL locales also lose
 its font stack.
 
 ```blade

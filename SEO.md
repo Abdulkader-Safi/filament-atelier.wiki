@@ -39,8 +39,8 @@ Page settings, a tab per locale:
 The robots tag is only emitted when it has something to say. `index, follow` is what every
 crawler assumes, so a tag repeating it is noise.
 
-**Indexing is decided per locale, not per page.** An English page can be listed while its
-Arabic translation is hidden, and the `hreflang` alternate pointing at the hidden one drops
+**Indexing is decided per locale, not per page.** A page can be listed in one locale while
+its translation is hidden, and the `hreflang` alternate pointing at the hidden one drops
 with it, because an alternate pointing at a noindexed URL is the same mistake as listing it.
 
 ## Sitemap
@@ -221,11 +221,11 @@ old URLs to wherever it lives now, with no chain to follow. A new page claiming 
 slug drops the redirect from it, because whoever claims a slug owns it. An unpublished
 target 404s instead: sending someone to a 404 is worse than the 404 itself.
 
-## Bilingual
+## Multi-language
 
 Every page exists at `/{slug}` and `/{locale}/{slug}`, with `hreflang` pointing between
-them and `dir="rtl"` plus the Arabic font stack on the RTL side. One tree, one section
-order, translated text.
+them, and `dir="rtl"` plus the RTL font stack on any locale that declares it. One tree, one
+section order, translated text.
 
 `hreflang="x-default"` is not emitted yet.
 

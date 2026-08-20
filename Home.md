@@ -4,7 +4,7 @@ A visual page builder for Laravel, built as a Filament plugin.
 
 A developer defines the sections in code. The client builds pages from them in a full-screen
 editor and watches the real page update as they type. The public site stays server-rendered
-Blade, bilingual, and fast.
+Blade, multi-language, and fast.
 
 **Current version: v0.2.0.** Working and installable. The block contract may still change,
 which is why it is 0.x.
@@ -18,7 +18,7 @@ which is why it is 0.x.
 | **[Blocks](Blocks)** | Writing your own section types, and the five things that bite |
 | **[Layouts](Layouts)** | Several shells, picked per page |
 | **[Design tokens](Design-tokens)** | Colour, type and spacing shared by the editor and the site |
-| **[Bilingual and RTL](Bilingual-and-RTL)** | Two languages in one tree, and mirroring properly |
+| **[Multi-language and RTL](Multi-language-and-RTL)** | Any number of locales in one tree, and mirroring properly |
 | **[Publishing](Publishing)** | Drafts, publishing, preview links and revisions |
 | **[SEO](SEO)** | Meta, the sitemap, redirects, and URLs Atelier does not own |
 | **[Structured data](Structured-data)** | The JSON-LD graph, page types, FAQ, and your own routes |
@@ -58,7 +58,7 @@ them, so do not skim it.
 - Shared background and spacing controls a block opts into
 - Design tokens read by both the editor and the front end
 - Multiple layouts, picked per page
-- English and Arabic on every page, with `dir="rtl"` and hreflang
+- Any number of locales on every page, LTR or RTL, with `dir`, hreflang and a per-locale font stack
 - Draft and published as separate columns, revision snapshots, signed preview links
 - Per-locale SEO fields, a sitemap, `robots.txt`, per-page noindex, and 301s on slug changes
 - JSON-LD on every page, generated from blocks or typed per page

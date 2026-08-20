@@ -40,9 +40,9 @@ A translatable attribute holds a map keyed by locale:
 "heading": { "en": "Welcome", "ar": "أهلا بك" }
 ```
 
-One tree, one section order, translated text. Arabic is mirrored with `dir="rtl"` and CSS logical properties, not by reordering blocks.
+One tree, one section order, translated text. An RTL locale is mirrored with `dir="rtl"` and CSS logical properties, not by reordering blocks.
 
-**The accepted cost:** Arabic cannot have a different section order from English. For a marketing site that's the right trade, and it stops the two languages drifting into different pages. A missing translation falls back to the default locale, so a half-translated page reads as untranslated rather than broken.
+**The accepted cost:** a translation cannot have a different section order from the default locale. For a marketing site that's the right trade, and it stops the languages drifting into different pages. A missing translation falls back to the default locale, so a half-translated page reads as untranslated rather than broken.
 
 ## A block type is a class and a view
 

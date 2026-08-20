@@ -36,17 +36,20 @@ keys fall back to their packaged defaults rather than appearing in your copy.
 
 Order matters: the first entry is the default locale and lives at `/{slug}` with no prefix,
 the editor opens on it, and a missing translation falls back to it. `label` is what the
-language switcher shows, `dir` drives `dir="rtl"` and the Arabic font swap.
+language switcher shows, and `dir` is `ltr` or `rtl` and drives the html `dir` attribute
+plus the RTL font swap.
 
-Swapping the order is how you change which language is the default. Put `ar` first and
-Arabic serves from `/{slug}` while English moves to `/en/{slug}`, with nothing else to
-change. On a site that already has pages that rewrites every URL and writes no redirects,
+The set is yours: one locale, four, in any language. The two shipped are a starting point.
+
+Swapping the order is how you change which language is the default. Put the second entry
+first and it serves from `/{slug}` while the old default moves to `/{locale}/{slug}`, with
+nothing else to change. On a site that already has pages that rewrites every URL and writes no redirects,
 because the slugs themselves did not change. See
-**[Bilingual and RTL](Bilingual-and-RTL#making-arabic-the-default)**.
+**[Multi-language and RTL](Multi-language-and-RTL#changing-the-default)**.
 
 ⚠️ **Decide before creating pages.** Changing the set later means migrating the per-locale
 maps inside every block tree. A single locale is fine, and the switcher hides itself. See
-**[Bilingual and RTL](Bilingual-and-RTL)**.
+**[Multi-language and RTL](Multi-language-and-RTL)**.
 
 ## layout
 
