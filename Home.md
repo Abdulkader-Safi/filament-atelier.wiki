@@ -77,6 +77,7 @@ section anywhere but the end. A revisions UI. Per-block asset loading and a meas
 performance budget. Scheduled publishing.
 
 **Coming soon: a menu manager.** Named navigation menus (primary, footer, and so on),
-editable from the panel and rendered on the public site. The data side landed on a branch
-on 29 Aug 2026 (the table, the model, the location registry); there is no panel screen to
-edit a menu yet and none of this is in a release.
+editable from the panel and rendered on the public site. On a branch, not in a release. As
+of 29 Aug 2026 the data side is done (the table, the model, the location registry) and so is
+the panel screen: drag to reorder, one level of nesting, autosave, add a custom link or pull
+one from a registered model. Rendering the menu on the public site is not built yet.
