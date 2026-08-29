@@ -17,11 +17,11 @@ which is why it is 0.x.
 | **[Usage](Usage)** | The editor, page settings, and the day-to-day flow |
 | **[Blocks](Blocks)** | Writing your own section types, and the five things that bite |
 | **[Layouts](Layouts)** | Several shells, picked per page |
-| **[Design tokens](Design-tokens)** | Colour, type and spacing shared by the editor and the site |
+| **[Design tokens](Design-tokens)** | Colour and type, spacing too, shared by the editor and the site |
 | **[Multi-language and RTL](Multi-language-and-RTL)** | Any number of locales in one tree, and mirroring properly |
 | **[Publishing](Publishing)** | Drafts, publishing, preview links and revisions |
-| **[SEO](SEO)** | Meta, the sitemap, redirects, and URLs Atelier does not own |
-| **[Structured data](Structured-data)** | The JSON-LD graph, page types, FAQ, and your own routes |
+| **[SEO](SEO)** | Meta and the sitemap, redirects, and URLs Atelier does not own |
+| **[Structured data](Structured-data)** | The JSON-LD graph, page types and FAQ, plus your own routes |
 | **[Configuration](Configuration)** | Every key in `config/atelier.php` |
 | **[Troubleshooting](Troubleshooting)** | Everything that fails quietly, and why |
 | **[How it works](How-it-works)** | The data model, and the reasoning behind it |
@@ -75,3 +75,6 @@ them, so do not skim it.
 Header, footer, contact form and raw HTML blocks. Drag to reorder, and inserting a
 section anywhere but the end. A revisions UI. Per-block asset loading and a measured
 performance budget. Scheduled publishing.
+
+**Coming soon: a menu manager.** Named navigation menus (primary, footer, and so on),
+editable from the panel and rendered on the public site. In progress, not in a release yet.
