@@ -15,6 +15,7 @@ keys fall back to their packaged defaults rather than appearing in your copy.
 | Key | Default | What it does |
 |---|---|---|
 | `locales` | `en`, `ar` | Which languages exist. The first is the default and has no URL prefix. |
+| `menus` | `[]` | Coming soon. Named menu locations, the same shape as `locales`. |
 | `layout` | `atelier::layouts.site` | The Blade layout wrapping rendered blocks, used when a page names none. |
 | `tokens` | `[]` | Design token overrides, merged over the shipped set. |
 | `preview.debounce` | `500` | Milliseconds after typing stops before the preview refreshes. |
@@ -50,6 +51,30 @@ because the slugs themselves did not change. See
 ⚠️ **Decide before creating pages.** Changing the set later means migrating the per-locale
 maps inside every block tree. A single locale is fine, and the switcher hides itself. See
 **[Multi-language and RTL](Multi-language-and-RTL)**.
+
+## menus
+
+🚧 **Coming soon**, on a branch, not in a release. Named menu locations, the same idea as
+`locales` right above: a fixed set a developer decides, not something a client adds.
+
+```php
+'menus' => [
+    'primary' => ['label' => 'Primary'],
+    'footer' => ['label' => 'Footer', 'depth' => 2],
+],
+```
+
+`depth` is how many levels of children a location's items may nest, 1 (one level) when left
+out. `AtelierPlugin::make()->menuLocations([...])` in a panel provider adds to this rather
+than replacing it, for a location that only makes sense inside one panel, the way
+`menuSources()` registers Eloquent models a client can pick as an item.
+
+What a client edits is a location's items, in the Menus page, not the set of locations
+itself, same split as blocks: the type is code, the content is the panel.
+
+To place a menu yourself: `@include('atelier::partials.menu', ['location' => 'primary'])`
+in any Blade view, anywhere, or call `Safi\Atelier\Models\Menu::treeFor('primary')` directly
+from a controller or a Livewire component for markup you write from scratch.
 
 ## layout
 

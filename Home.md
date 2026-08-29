@@ -76,10 +76,12 @@ Header, footer, contact form and raw HTML blocks. Drag to reorder, and inserting
 section anywhere but the end. A revisions UI. Per-block asset loading and a measured
 performance budget. Scheduled publishing.
 
-**Coming soon: a menu manager.** Named navigation menus (primary, footer, and so on),
-editable from the panel and rendered on the public site. On a branch, not in a release. As
-of 29 Aug 2026 it's built end to end: drag to reorder, one level of nesting, autosave, add a
-custom link or pick an existing page (its title and URL copied in, not retyped, and safe if
-that page is later deleted), `@include('atelier::partials.menu', ['location' => 'primary'])`
-on the front end, RTL-safe, current page marked. What's left is a header or footer block
-that calls it, instead of a developer wiring their own layout by hand.
+**Coming soon: a menu manager.** Named navigation menus (primary, footer, sidebar, as many as
+you register), editable from the panel and rendered on the public site. On a branch, not in
+a release. As of 29 Aug 2026 it's built end to end: locations live in `config('atelier.menus')`
+next to `locales`, drag to reorder, one level of nesting, autosave, add a custom link or pick
+an existing page (its title and URL copied in, not retyped, and safe if that page is later
+deleted). On the front end, `@include('atelier::partials.menu', ['location' => 'primary'])`,
+or call `Menu::treeFor('primary')` directly for markup you write yourself, RTL-safe, current
+page marked. See **[Configuration](Configuration#menus)**. What's left is a header or footer
+block that calls it, instead of a developer wiring their own layout by hand.
