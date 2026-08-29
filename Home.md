@@ -78,6 +78,8 @@ performance budget. Scheduled publishing.
 
 **Coming soon: a menu manager.** Named navigation menus (primary, footer, and so on),
 editable from the panel and rendered on the public site. On a branch, not in a release. As
-of 29 Aug 2026 the data side is done (the table, the model, the location registry) and so is
-the panel screen: drag to reorder, one level of nesting, autosave, add a custom link or pull
-one from a registered model. Rendering the menu on the public site is not built yet.
+of 29 Aug 2026 the data side, the panel screen and the public render are all built: drag to
+reorder, one level of nesting, autosave, add a custom link or pull one from a registered
+model, `@include('atelier::partials.menu', ['location' => 'primary'])` on the front end,
+RTL-safe, with the current page marked. What's left is a header or footer block that calls
+it without a developer wiring their own layout by hand.
