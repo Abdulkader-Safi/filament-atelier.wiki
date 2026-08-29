@@ -6,7 +6,7 @@ A developer defines the sections in code. The client builds pages from them in a
 editor and watches the real page update as they type. The public site stays server-rendered
 Blade, multi-language, and fast.
 
-**Current version: v0.2.0.** Working and installable. The block contract may still change,
+**Current version: v0.3.2.** Working and installable. The block contract may still change,
 which is why it is 0.x.
 
 ## Start here
