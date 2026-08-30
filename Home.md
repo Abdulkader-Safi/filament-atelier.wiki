@@ -78,7 +78,10 @@ performance budget. Scheduled publishing.
 
 **Coming soon: a menu manager.** Named navigation menus (primary, footer, sidebar, as many as
 you register), editable from the panel and rendered on the public site. On a branch, not in
-a release. As of 30 Aug 2026: locations live in `config('atelier.menus')` next to `locales`;
+a release, and now behind its own flag too: off by default, `config('atelier.experimental')`
+or `AtelierPlugin::make()->experimental(['menus' => true])` turns it on, and turning it off
+pulls the Menus page's route out of the panel entirely, not just its sidebar link. As of
+30 Aug 2026: locations live in `config('atelier.menus')` next to `locales`;
 the editor is a compact list, drag to reorder including dragging a top-level item into
 another one's children or back out, smoothed after the browser's native drag API made
 dragging feel laggy; editing opens a themed modal, not an inline form; hide an

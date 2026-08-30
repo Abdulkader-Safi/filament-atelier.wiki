@@ -25,6 +25,7 @@ keys fall back to their packaged defaults rather than appearing in your copy.
 | `media.directory` | `atelier` | Folder within that disk. |
 | `revisions.keep` | `20` | Snapshots kept per page, pruned on every publish. |
 | `robots.disallow_panel` | `/admin` | Panel path to disallow in `robots.txt`. `null` leaves it crawlable. |
+| `experimental.menus` | `false` | Turns the menu manager page on. See [Experimental features](#experimental-features). |
 
 ## locales
 
@@ -150,6 +151,26 @@ path if it is not `/admin`, or `null` to leave the panel crawlable.
 
 ⚠️ Laravel ships a real `public/robots.txt`, and a file on disk is served before any route
 runs, so this only takes effect once you delete that file. See **[SEO](SEO)**.
+
+## Experimental features
+
+```php
+'experimental' => [
+    'menus' => false,
+],
+```
+
+Off by default. A flag here is something still being proven out, not yet trusted the way the
+rest of the package is: the menu manager is the first one, since it registers a real page in
+your panel's own sidebar, and there's no clean way to un-ship a page a client already
+clicked into. Turn it on in config, or per panel with
+`AtelierPlugin::make()->experimental(['menus' => true])`, which overrides config rather than
+only adding to it, so a panel can turn something off that config turned on just as easily as
+the other way round.
+
+Turning a flag off pulls the page and its route out of the panel entirely, not merely out of
+the sidebar: visiting its URL 404s, because the route was never registered in the first
+place, not because something caught the request and hid it.
 
 ## Registered in code, not config
 
