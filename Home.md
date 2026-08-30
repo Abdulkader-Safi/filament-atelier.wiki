@@ -80,9 +80,10 @@ performance budget. Scheduled publishing.
 you register), editable from the panel and rendered on the public site. On a branch, not in
 a release. As of 30 Aug 2026: locations live in `config('atelier.menus')` next to `locales`;
 the editor is a compact list, drag to reorder including dragging a top-level item into
-another one's children or back out, one level of nesting; editing opens a themed modal, not
-an inline form; add a custom link or pick an existing page (its title and URL copied in, not
-retyped, and safe if that page is later deleted); a URL is per-locale now, `/home` and
+another one's children or back out, verified working by hand after a same-list drag once
+deleted a sibling and got fixed; editing opens a themed modal, not an inline form; add a
+custom link or pick an existing page (its title and URL copied in, not retyped, and safe if
+that page is later deleted); a URL is per-locale now, `/home` and
 `/ar/home`, not one URL shared across languages. On the front end, call
 `Menu::treeFor('primary')` from a normal view in your own app, the way
 `example/resources/views/partials/nav.blade.php` does, RTL-safe, current page marked. See
