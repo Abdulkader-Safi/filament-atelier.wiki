@@ -80,8 +80,8 @@ performance budget. Scheduled publishing.
 you register), editable from the panel and rendered on the public site. On a branch, not in
 a release. As of 30 Aug 2026: locations live in `config('atelier.menus')` next to `locales`;
 the editor is a compact list, drag to reorder including dragging a top-level item into
-another one's children or back out, verified working by hand after a same-list drag once
-deleted a sibling and got fixed; editing opens a themed modal, not an inline form; hide an
+another one's children or back out, smoothed after the browser's native drag API made
+dragging feel laggy; editing opens a themed modal, not an inline form; hide an
 item without deleting it, the same eye toggle the page editor already has for blocks, hiding
 a parent hides its children too; add a custom link or pick an existing page (its title and
 URL copied in, not retyped, and safe if that page is later deleted); a URL is per-locale
