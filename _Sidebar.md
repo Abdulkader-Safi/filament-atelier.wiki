@@ -9,6 +9,7 @@
 
 - [Blocks](Blocks)
 - [Layouts](Layouts)
+- [Menus](Menus) 🚧 coming soon
 - [Design tokens](Design-tokens)
 - [Multi-language and RTL](Multi-language-and-RTL)
 

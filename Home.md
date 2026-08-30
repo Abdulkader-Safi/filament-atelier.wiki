@@ -17,6 +17,7 @@ which is why it is 0.x.
 | **[Usage](Usage)** | The editor, page settings, and the day-to-day flow |
 | **[Blocks](Blocks)** | Writing your own section types, and the five things that bite |
 | **[Layouts](Layouts)** | Several shells, picked per page |
+| **[Menus](Menus)** 🚧 | Named navigation, drag-and-drop, coming soon behind a flag |
 | **[Design tokens](Design-tokens)** | Colour and type, spacing too, shared by the editor and the site |
 | **[Multi-language and RTL](Multi-language-and-RTL)** | Any number of locales in one tree, and mirroring properly |
 | **[Publishing](Publishing)** | Drafts, publishing, preview links and revisions |
@@ -76,22 +77,7 @@ Header, footer, contact form and raw HTML blocks. Drag to reorder, and inserting
 section anywhere but the end. A revisions UI. Per-block asset loading and a measured
 performance budget. Scheduled publishing.
 
-**Coming soon: a menu manager.** Named navigation menus (primary, footer, sidebar, as many as
-you register), editable from the panel and rendered on the public site. On a branch, not in
-a release, and now behind its own flag too: off by default, `config('atelier.experimental')`
-or `AtelierPlugin::make()->experimental(['menus' => true])` turns it on, and turning it off
-pulls the Menus page's route out of the panel entirely, not just its sidebar link. As of
-30 Aug 2026: locations live in `config('atelier.menus')` next to `locales`;
-the editor is a compact list, drag to reorder including dragging a top-level item into
-another one's children or back out, smoothed after the browser's native drag API made
-dragging feel laggy; editing opens a themed modal, not an inline form; hide an
-item without deleting it, the same eye toggle the page editor already has for blocks, hiding
-a parent hides its children too; add a custom link or pick an existing page (its title and
-URL copied in, not retyped, and safe if that page is later deleted); a URL is per-locale
-now, `/home` and
-`/ar/home`, not one URL shared across languages. On the front end, call
-`Menu::treeFor('primary')` from a normal view in your own app, the way
-`example/resources/views/partials/nav.blade.php` does, RTL-safe, current page marked. See
-**[Configuration](Configuration#menus)**. What's left is a header or footer block that
-calls it, instead of a developer wiring their own
-layout by hand.
+**Coming soon: a menu manager.** Named navigation menus, editable from the panel, rendered on
+the public site, drag-and-drop including nesting and un-nesting an item. On a branch, behind
+an experimental flag, not in a release. See **[Menus](Menus)** for the full picture: how to
+turn it on, how to register a location, how to render one, what it doesn't do yet.
