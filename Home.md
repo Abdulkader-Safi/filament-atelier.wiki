@@ -20,7 +20,7 @@ which is why it is 0.x.
 | **[Design tokens](Design-tokens)** | Colour and type, spacing too, shared by the editor and the site |
 | **[Multi-language and RTL](Multi-language-and-RTL)** | Any number of locales in one tree, and mirroring properly |
 | **[Publishing](Publishing)** | Drafts, publishing, preview links and revisions |
-| **[SEO](SEO)** | Meta and the sitemap, redirects, and URLs Atelier does not own |
+| **[SEO](SEO)** | Meta and the sitemap. Redirects too, plus URLs Atelier does not own |
 | **[Structured data](Structured-data)** | The JSON-LD graph, page types and FAQ, plus your own routes |
 | **[Configuration](Configuration)** | Every key in `config/atelier.php` |
 | **[Troubleshooting](Troubleshooting)** | Everything that fails quietly, and why |
@@ -78,10 +78,12 @@ performance budget. Scheduled publishing.
 
 **Coming soon: a menu manager.** Named navigation menus (primary, footer, sidebar, as many as
 you register), editable from the panel and rendered on the public site. On a branch, not in
-a release. As of 29 Aug 2026 it's built end to end: locations live in `config('atelier.menus')`
-next to `locales`, drag to reorder, one level of nesting, autosave, add a custom link or pick
-an existing page (its title and URL copied in, not retyped, and safe if that page is later
-deleted). On the front end, `@include('atelier::partials.menu', ['location' => 'primary'])`,
-or call `Menu::treeFor('primary')` directly for markup you write yourself, RTL-safe, current
-page marked. See **[Configuration](Configuration#menus)**. What's left is a header or footer
-block that calls it, instead of a developer wiring their own layout by hand.
+a release. As of 30 Aug 2026 it's built end to end: locations live in `config('atelier.menus')`
+next to `locales`, drag to reorder, one level of nesting, autosave (add, delete and reorder
+all persist now, not only typing into a field, a real bug found by hand-testing and fixed),
+add a custom link or pick an existing page (its title and URL copied in, not retyped, and
+safe if that page is later deleted). On the front end, call `Menu::treeFor('primary')` from
+a normal view in your own app, the way `example/resources/views/partials/nav.blade.php`
+does, RTL-safe, current page marked. See **[Configuration](Configuration#menus)**. What's
+left is a header or footer block that calls it, instead of a developer wiring their own
+layout by hand.

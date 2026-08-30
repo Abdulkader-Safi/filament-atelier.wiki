@@ -72,9 +72,13 @@ than replacing it, for a location that only makes sense inside one panel, the wa
 What a client edits is a location's items, in the Menus page, not the set of locations
 itself, same split as blocks: the type is code, the content is the panel.
 
-To place a menu yourself: `@include('atelier::partials.menu', ['location' => 'primary'])`
-in any Blade view, anywhere, or call `Safi\Atelier\Models\Menu::treeFor('primary')` directly
-from a controller or a Livewire component for markup you write from scratch.
+To style a menu, write your own view rather than overriding the package's: a `partials/nav.blade.php`
+in your own app, calling `Safi\Atelier\Models\Menu::treeFor('primary')` and `Menu::label($item, $locale)`
+directly, included from your layout like any other partial. That is what `example/resources/views/partials/nav.blade.php`
+does. `@include('atelier::partials.menu', ['location' => 'primary'])` still exists as a bare,
+unstyled default if you want it, and overriding it at `resources/views/vendor/atelier/partials/menu.blade.php`
+still works the normal Laravel package way, but a view in your own app is the one most people
+reach for.
 
 ## layout
 
