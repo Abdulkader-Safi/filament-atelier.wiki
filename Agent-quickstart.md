@@ -67,6 +67,21 @@ Add to `resources/css/app.css`, then rebuild. `npm run build` is enough; Vite do
 
 Remove the welcome route from `routes/web.php` if the CMS should own `/`.
 
+If the site has a kind of page with its own fields, such as services or products, add a
+page type. One class, and it gets its own sidebar entry:
+
+```php
+AtelierPlugin::make()
+    ->blocks(DefaultBlocks::all())
+    ->pageTypes([\App\PageTypes\ServiceType::class]),
+```
+
+The class extends `Safi\Atelier\PageTypes\BasePageType` and needs `type()` and `label()`;
+`fields()` returns a plain Filament schema for its custom properties, read back with
+`$page->data('key', $locale)`. Full contract on [Page types](Page-types). Do not reach for
+a second model and a second table: a typed page is a row in `atelier_pages` and inherits
+publishing, revisions, redirects and the sitemap.
+
 Seed something to look at:
 
 ```bash

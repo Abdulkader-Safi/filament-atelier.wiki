@@ -1,8 +1,9 @@
 # Menus
 
-🚧 **Coming soon.** Built on a branch, behind an experimental flag, not in a release yet.
-Everything on this page describes what's there today so it's ready to use the moment it
-ships, not a promise about what it will eventually do.
+🧪 **Experimental, and it ships off.** Released in v0.3.3 behind a flag, because it puts
+a page in a client's sidebar the moment it is on and there is no clean way to un-ship one
+of those. Turn it on in your own project before you turn it on somewhere a client will see
+it. Everything on this page describes what is there today.
 
 Named navigation menus, editable from the panel, rendered on the public site: a primary nav,
 a footer, a sidebar, as many as you register. Locations are a fixed set a developer decides,

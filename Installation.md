@@ -37,7 +37,65 @@ use Safi\Atelier\Blocks\DefaultBlocks;
 ])
 ```
 
-`DefaultBlocks::all()` is the set Atelier ships: hero, features, rich text, image, gallery, logo wall, testimonials, FAQ, call to action. Pass your own array to cherry-pick, and add your own classes alongside them.
+`DefaultBlocks::all()` is the set Atelier ships: hero, features, rich text, image, gallery, logo wall, testimonials, FAQ, collection, call to action. Pass your own array to cherry-pick, and add your own classes alongside them.
+
+## Adding a page type
+
+Optional, and only when a site has a kind of page with its own fields: services, products,
+case studies. One plain class gives that kind its own sidebar entry, its own custom fields
+and its own starter sections.
+
+```php
+namespace App\PageTypes;
+
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Safi\Atelier\PageTypes\BasePageType;
+
+class ServiceType extends BasePageType
+{
+    public static function type(): string
+    {
+        return 'service';
+    }
+
+    public static function label(): string
+    {
+        return 'Service';
+    }
+
+    /** Whatever this kind of page needs. Any Filament component works. */
+    public static function fields(): array
+    {
+        return [
+            Textarea::make('excerpt')->rows(2),
+            TextInput::make('starting_price')->numeric(),
+        ];
+    }
+
+    /** Stored per locale. Everything else is stored once. */
+    public static function translatable(): array
+    {
+        return ['excerpt'];
+    }
+}
+```
+
+Register it next to the blocks:
+
+```php
+AtelierPlugin::make()
+    ->blocks(DefaultBlocks::all())
+    ->pageTypes([ServiceType::class]),
+```
+
+**Services** appears in the sidebar at `/admin/services`, listing only services, and Pages
+keeps everything else. Read the fields back in a view with `$page->data('excerpt', $locale)`,
+and list them anywhere with the **Collection** block.
+
+`type()` and `label()` are the only required methods. **[Page types](Page-types)** covers
+the rest: starter sections, narrowing the section picker, slug prefixes, card views for
+listings, and a generated index at `/services`.
 
 ## 4. Point Tailwind at the block views
 
@@ -167,11 +225,16 @@ so new keys fall back to their packaged defaults either way and re-publishing is
 | Release | What it adds |
 |---|---|
 | v0.1.2 | `atelier_page_revisions`, the snapshot written on every publish. |
+| v0.1.5 | `atelier_page_redirects`, the 301s written when a slug changes. |
+| v0.3.0 | `atelier_settings` for the site details, and a `schema` column on `atelier_pages`. |
+| v0.3.3 | `atelier_menus`, used only if you turn the [menu manager](Menus) on. |
+| v0.5.0 | `type` and `data` on `atelier_pages`, for [page types](Page-types). Existing pages become ordinary pages, which is what they already were. |
 
 ## What next
 
 - **[Usage](Usage)**, the editor and the day-to-day flow
 - **[Blocks](Blocks)**, writing your own section types
+- **[Page types](Page-types)**, a sidebar entry and custom fields per kind of page
 - **[Layouts](Layouts)**, several shells with a per-page choice
 - **[SEO](SEO)**, the sitemap and everything around it
 - **[Troubleshooting](Troubleshooting)**, if something looks quietly wrong

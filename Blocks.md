@@ -126,6 +126,16 @@ settings form and a live preview.
 | `$children` | Rendered child blocks, for nesting |
 | `$block` | The block instance itself |
 | `$node` | The raw tree node, before localisation |
+| `$page` | The page being rendered, or null outside the two controllers |
+
+`$page` is how a block reads its context rather than only its own settings. A pricing table
+on a service page can render that service's own fields, so nobody types a price twice:
+
+```blade
+@php $tiers = $page?->data('tiers') ?? []; @endphp
+```
+
+See **[Page types](Page-types)** for where those fields come from.
 
 `$editing` is for showing something in the editor that should not ship:
 
@@ -238,7 +248,7 @@ UI for nesting yet, so this is for blocks that build their own children programm
 
 ## The blocks that ship
 
-`DefaultBlocks::all()` returns all nine. Pass a subset to cherry-pick.
+`DefaultBlocks::all()` returns all ten. Pass a subset to cherry-pick.
 
 | Block | Notes |
 |---|---|
@@ -250,11 +260,14 @@ UI for nesting yet, so this is for blocks that build their own children programm
 | Logo wall | Repeater with optional links |
 | Testimonials | Repeater with quote, name, role, photo |
 | FAQ | Repeater. Renders as `<details>`, so it works with JavaScript off |
-| Call to action | Heading, text, button |
+| Call to action | Heading, text, button. Painted from `color.primary` |
+| Collection | Lists pages of a [page type](Page-types), each through that type's card view |
 
 Not built yet: header, footer, contact form and raw HTML. The contact form will be
 presentational, posting to a route you wire yourself, because your app already knows how to
-store a submission and a page builder should not quietly become a data processor.
+store a submission and a page builder should not quietly become a data processor. `example/`
+has a working one, written in the host app, with the submissions landing in their own panel
+resource.
 
 ## Overriding a shipped block's view
 

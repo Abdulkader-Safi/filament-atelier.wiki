@@ -27,14 +27,15 @@ Header buttons: **Edit page content**, **View live** (published pages only), **P
 
 Full screen, outside the panel chrome.
 
-**Left rail** switches between the section list and the inspector.
+**Left rail** switches between the section list, the inspector and the pages list.
 
-**Sidebar** shows one of two things:
+**Sidebar** shows one of three things:
 
-- The **section list**: every section, labelled by its own heading rather than "Block 4". Hover a row for move up, move down and settings. **Add section** at the bottom opens the picker, grouped by category.
+- The **section list**: every section, labelled by its own heading rather than "Block 4". Drag a row by its icon to reorder, or hover it for move up, move down and settings. **Add section** at the bottom opens the picker, grouped by category.
 - The **inspector** for the selected section: its fields, with move, duplicate, hide, delete in the header and a back chevron to the list.
+- **Pages**: every page on the site, grouped by type, with a search box. Click one to edit it without leaving the builder. The address bar follows, so refresh and the back button behave.
 
-**Middle** is the live preview. It renders the real page through the public layout and the public stylesheet, so it is not an approximation. Click a section in the preview to select it.
+**Middle** is the live preview. It renders the real page through the public layout and the public stylesheet, so it is not an approximation. Click a section in the preview to select it, and click a link in it to start editing the page it points at. A link Atelier does not own opens in a new tab instead, and forms inside the preview do not submit.
 
 **Toolbar**:
 - Back arrow to the Pages list
@@ -69,9 +70,16 @@ opt into, what the view receives, and the five things that bite people.
 
 ## The blocks that ship
 
-Hero, features, rich text, image, gallery, logo wall, testimonials, FAQ and call to action.
-`DefaultBlocks::all()` registers all nine; pass a subset to cherry-pick. Details and notes
-per block are on **[Blocks](Blocks#the-blocks-that-ship)**.
+Hero, features, rich text, image, gallery, logo wall, testimonials, FAQ, collection and
+call to action. `DefaultBlocks::all()` registers all ten; pass a subset to cherry-pick.
+Details and notes per block are on **[Blocks](Blocks#the-blocks-that-ship)**.
+
+## Pages with their own fields
+
+Services, products, case studies: a kind of page can have its own sidebar entry, its own
+custom fields and its own starter sections, defined in one class. The client fills the
+fields in on the page settings screen and lists them anywhere with the **Collection**
+block. See **[Page types](Page-types)**.
 
 ## Working on the package itself
 

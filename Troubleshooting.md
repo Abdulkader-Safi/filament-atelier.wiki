@@ -89,6 +89,25 @@ The block's root element is not carrying the block id. Use the shared attribute 
 <section {{ $shared->class(['px-6 py-16']) }}>
 ```
 
+## Every link in the preview opens in a new tab
+
+The editor compares a clicked link's host against the address you are browsing and
+`APP_URL`. If neither matches, the link is treated as leaving the site and opens beside the
+editor rather than in it.
+
+That is right for an external link and wrong when `APP_URL` is stale, which is the usual
+cause behind a proxy or a tunnel. Set it to the address people actually use:
+
+```dotenv
+APP_URL=https://the-address-you-browse
+```
+
+## Clicking a link in the preview does nothing at all
+
+The page it points at does not exist in Atelier. A route your own app serves is not an
+Atelier page, so there is nothing to open in the builder; it opens in a new tab instead. If
+the target should be editable, check that a page carries that exact slug for that locale.
+
 ## The preview 500s but the live page is fine
 
 A custom layout is reading a variable the preview does not have. Guard it:

@@ -28,6 +28,14 @@ Gutenberg stores rendered HTML as the source of truth and pays for it with three
 
 Editing writes the draft. Publishing copies draft to published. The public route reads published and nothing else. That's what makes it impossible to publish a half-typed sentence by accident, and it's why an unpublished page 404s rather than rendering.
 
+## A page can have a type, and fields of its own
+
+`type` names a registered [page type](Page-types), or `page` for an ordinary one. `data`
+holds whatever that type's `fields()` declared, with translated keys under a locale key the
+way the `seo` column does it. Both are columns on the same `atelier_pages` table: a service
+is a page with a type, not a second kind of record, which is why it inherits publishing,
+revisions, redirects and the sitemap without any of them knowing types exist.
+
 ## Slugs have their own table
 
 `atelier_page_slugs`, with a unique index on `(locale, slug)`. A JSON map can't carry a unique index, and two pages sharing a slug in one locale is a real bug rather than a hypothetical.

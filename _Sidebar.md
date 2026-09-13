@@ -8,8 +8,11 @@
 **Building**
 
 - [Blocks](Blocks)
+- [Page types](Page-types)
+  - [Custom fields](Page-types#custom-fields)
+  - [Listing them](Page-types#listing-them)
 - [Layouts](Layouts)
-- [Menus](Menus) 🚧 coming soon
+- [Menus](Menus) 🧪 experimental
 - [Design tokens](Design-tokens)
 - [Multi-language and RTL](Multi-language-and-RTL)
 

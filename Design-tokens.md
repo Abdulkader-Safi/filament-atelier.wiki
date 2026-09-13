@@ -99,6 +99,11 @@ tokens exist.
 This is why the shared `background` control stores a reference: change `color.primary` in
 config and every page that picked it restyles, with no data migration.
 
+Since v0.5.0 two shipped blocks read the primary token directly: the hero's button and the
+call-to-action panel. Set `color.primary` and `color.on-primary` and both follow, in the
+editor preview as well as on the public page. Before that they were a hardcoded neutral, so
+setting a brand colour changed section backgrounds and nothing else.
+
 ## The API
 
 ```php

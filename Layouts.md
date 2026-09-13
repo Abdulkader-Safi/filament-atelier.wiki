@@ -142,6 +142,11 @@ gone, and a 500 on every public page is a bad way to find that out.
 
 ## The preview uses it too
 
-The editor's preview renders through the same layout the public page will use, resolved by
-the same method. A preview rendered through a different shell is a preview that lies, which
-is the whole reason the preview exists.
+The editor renders your layout, with the draft tree as its content and `$preview` true. That
+is the point of the shared render path: a preview through a different shell would be a
+preview of a page that does not exist.
+
+Your layout carries nothing for the editor beyond `data-atelier-canvas`. The script that
+selects a section when you click it, and follows a link to the page it points at, is
+injected into the preview response by the controller. Before v1.0.0 it lived inside the
+shipped layout, so a hand-written layout silently lost both behaviours.
